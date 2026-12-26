@@ -1,0 +1,9 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<rect width="400" height="400" rx="30" fill="#F0F7FF"/>
+<ellipse cx="200" cy="330" rx="90" ry="14" fill="#D9E4EF"/>
+<path d="M145 100 L255 100 L275 140 L270 300 Q200 330 130 300 L125 140Z" fill="#FFFFFF" stroke="#A6C5DF" stroke-width="7"/>
+<path d="M165 100 L165 70 L235 70 L235 100" fill="#70A7D5" stroke="#477CA8" stroke-width="6"/>
+<rect x="145" y="190" width="110" height="65" rx="12" fill="#D9EDFF"/>
+<path d="M175 225 Q200 190 225 225 Q200 255 175 225Z" fill="#FFFFFF"/>
+<text x="200" y="365" text-anchor="middle" font-size="22" font-family="Arial" fill="#477CA8">FRESH MILK</text>
+</svg>

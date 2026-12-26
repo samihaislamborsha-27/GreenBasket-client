@@ -1,0 +1,11 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<rect width="400" height="400" rx="30" fill="#FFF8EA"/>
+<path d="M100 150 L300 150 L280 315 Q200 345 120 315Z" fill="#D6A45B" stroke="#94652F" stroke-width="7"/>
+<path d="M100 150 L200 95 L300 150Z" fill="#F1D5A3" stroke="#94652F" stroke-width="7"/>
+<path d="M130 150 Q200 125 270 150" fill="none" stroke="#94652F" stroke-width="5"/>
+<g fill="#FFF3D6">
+<ellipse cx="155" cy="205" rx="10" ry="6"/><ellipse cx="195" cy="190" rx="10" ry="6"/><ellipse cx="235" cy="215" rx="10" ry="6"/>
+<ellipse cx="175" cy="250" rx="10" ry="6"/><ellipse cx="225" cy="270" rx="10" ry="6"/>
+</g>
+<text x="200" y="375" text-anchor="middle" font-size="22" font-family="Arial" fill="#654321">BANGLADESHI RICE</text>
+</svg>

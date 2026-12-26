@@ -1,0 +1,9 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<rect width="400" height="400" rx="30" fill="#FFF7E6"/>
+<ellipse cx="200" cy="330" rx="115" ry="18" fill="#E8D9BD"/>
+<path d="M195 95 C125 80 90 165 125 245 C155 315 255 320 285 235 C315 150 260 85 195 95Z" fill="#F5B82E"/>
+<path d="M190 100 C175 65 205 40 245 55 C235 85 215 100 190 100Z" fill="#39834A"/>
+<path d="M200 95 Q225 110 235 140" fill="none" stroke="#8D5B1D" stroke-width="7" stroke-linecap="round"/>
+<path d="M150 165 Q175 125 220 130" fill="none" stroke="#FFE28A" stroke-width="10" stroke-linecap="round"/>
+<text x="200" y="375" text-anchor="middle" font-size="22" font-family="Arial" fill="#654321">BANGLADESHI MANGO</text>
+</svg>

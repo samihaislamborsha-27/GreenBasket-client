@@ -71,12 +71,17 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const updateQuantity = (id: string, quantity: number) => {
     setItems((current) =>
-      current
-        .map((item) => ({
-          ...item,
-          quantity: Math.min(Math.max(1, quantity), item.stock),
-        }))
-        .filter((item) => item._id !== id)
+      current.map((item) =>
+        item._id === id
+          ? {
+              ...item,
+              quantity: Math.min(
+                Math.max(1, quantity),
+                item.stock
+              ),
+            }
+          : item
+      )
     );
   };
 
@@ -129,3 +134,4 @@ export function useCart() {
 
   return context;
 }
+

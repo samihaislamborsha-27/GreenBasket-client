@@ -1,0 +1,10 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<rect width="400" height="400" rx="30" fill="#EAF7F4"/>
+<ellipse cx="200" cy="320" rx="125" ry="18" fill="#C8DDD7"/>
+<path d="M70 200 Q115 105 260 145 Q320 165 345 205 Q300 270 190 285 Q100 270 70 200Z" fill="#A9C8C4" stroke="#477D78" stroke-width="7"/>
+<path d="M85 200 Q180 225 330 195" fill="none" stroke="#477D78" stroke-width="6"/>
+<path d="M150 155 L190 115 L220 150 L250 110 L270 155" fill="#477D78"/>
+<path d="M105 210 Q125 245 150 260 M160 220 Q180 255 205 270 M220 215 Q245 245 270 255" fill="none" stroke="#477D78" stroke-width="5"/>
+<circle cx="290" cy="180" r="7" fill="#183E3A"/>
+<text x="200" y="365" text-anchor="middle" font-size="22" font-family="Arial" fill="#245E55">FRESH HILSA</text>
+</svg>
