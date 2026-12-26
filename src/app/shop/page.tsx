@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -218,9 +218,9 @@ export default function ShopPage() {
 
                     <div className="mt-4 flex items-center justify-between gap-2">
                       <div>
-                        <p className="font-bold text-green-800">?{discountedPrice(item).toFixed(2)}</p>
+                        <p className="font-bold text-green-800">৳{discountedPrice(item).toFixed(2)}</p>
                         {!!item.discount && (
-                          <p className="text-xs text-gray-400 line-through">?{item.price.toFixed(2)}</p>
+                          <p className="text-xs text-gray-400 line-through">৳{item.price.toFixed(2)}</p>
                         )}
                       </div>
                       <span className="text-xs text-gray-500">/ {item.unit}</span>
@@ -259,4 +259,5 @@ export default function ShopPage() {
     </main>
   );
 }
+
 
