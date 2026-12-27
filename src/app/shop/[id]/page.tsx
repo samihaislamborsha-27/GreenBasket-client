@@ -1,6 +1,6 @@
-"use client";
+﻿"use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, ShoppingBasket, ShoppingCart, Plus, Minus, CheckCircle } from "lucide-react";
@@ -25,10 +25,12 @@ interface Product {
 const imageUrl = (path: string) =>
   path.startsWith("http") ? path : `http://localhost:5000${path}`;
 
-export default function ProductDetailsPage() {
+function ProductDetailsContent() {
   const params = useParams();
   const router = useRouter();
   const { addToCart } = useCart();
+
+  const id = params.id as string;
 
   const [product, setProduct] = useState<Product | null>(null);
   const [quantity, setQuantity] = useState(1);
@@ -39,7 +41,7 @@ export default function ProductDetailsPage() {
     const fetchProduct = async () => {
       try {
         setLoading(true);
-        const response = await api.get(`/products/${params.id}`);
+        const response = await api.get(`/products/${id}`);
         setProduct(response.data.product || response.data);
       } catch {
         setError("Unable to find this product. Please try again.");
@@ -48,8 +50,8 @@ export default function ProductDetailsPage() {
       }
     };
 
-    if (params.id) fetchProduct();
-  }, [params.id]);
+    if (id) fetchProduct();
+  }, [id]);
 
   const handleAddToCart = () => {
     if (!product || product.stock < 1) return;
@@ -217,5 +219,19 @@ export default function ProductDetailsPage() {
         </div>
       </section>
     </main>
+  );
+}
+
+export default function ProductDetailsPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="flex min-h-screen items-center justify-center bg-gray-50">
+          <p className="font-medium text-gray-600">Loading product...</p>
+        </main>
+      }
+    >
+      <ProductDetailsContent />
+    </Suspense>
   );
 }
