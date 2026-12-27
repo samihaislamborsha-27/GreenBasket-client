@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { useState } from "react";
@@ -48,9 +48,7 @@ export default function Navbar() {
   };
 
   const avatarUrl = user?.avatar
-    ? user.avatar.startsWith("http")
-      ? user.avatar
-      : `http://localhost:5000${user.avatar}`
+    ? getImageUrl(user.avatar)
     : null;
 
   return (
@@ -114,6 +112,7 @@ export default function Navbar() {
                     <p className="text-xs font-semibold uppercase text-gray-400">Your MongoDB User ID</p>
                     <p className="mt-1 break-all rounded-lg bg-gray-50 p-2 font-mono text-xs text-gray-700">{user._id || user.id || "ID unavailable"}</p>
                   </div>
+                  <Link href="/profile" onClick={() => setProfileOpen(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-green-700 hover:bg-green-50">Edit Profile</Link>
                   <Link href={dashboardPath} onClick={() => setProfileOpen(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-green-700 hover:bg-green-50">
                     <LayoutDashboard size={18} /> My Dashboard
                   </Link>
@@ -150,6 +149,7 @@ export default function Navbar() {
                   <p className="text-xs text-gray-600">{user.email}</p>
                   <p className="mt-2 break-all font-mono text-xs">ID: {user._id || user.id || "Unavailable"}</p>
                 </div>
+                <Link href="/profile" onClick={() => setIsOpen(false)}>Edit Profile</Link>
                 <Link href={dashboardPath} onClick={() => setIsOpen(false)}>My Dashboard</Link>
                 <button onClick={handleLogout} className="text-left font-semibold text-red-600">Logout</button>
               </>
@@ -165,4 +165,3 @@ export default function Navbar() {
     </header>
   );
 }
-

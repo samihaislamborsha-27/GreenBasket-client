@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState, ChangeEvent, FormEvent } from "react";
 import Link from "next/link";
@@ -103,6 +103,7 @@ export default function RegisterPage() {
                             Upload Profile Picture
                             <input
                                 type="file"
+                                name="avatar"
                                 accept="image/jpeg,image/png,image/webp"
                                 onChange={handleImage}
                                 className="hidden"
@@ -208,4 +209,3 @@ export default function RegisterPage() {
         </main>
     );
 }
-

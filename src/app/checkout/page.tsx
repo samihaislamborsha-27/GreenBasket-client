@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
@@ -24,6 +24,7 @@ export default function CheckoutPage() {
 
   const [address, setAddress] = useState("");
   const [phone, setPhone] = useState("");
+  const [paymentMethod, setPaymentMethod] = useState<"cod" | "sslcommerz">("sslcommerz");
   const [placingOrder, setPlacingOrder] = useState(false);
   const [orderPlaced, setOrderPlaced] = useState(false);
   const [orderId, setOrderId] = useState("");
@@ -72,29 +73,55 @@ export default function CheckoutPage() {
     setPlacingOrder(true);
 
     try {
-      const response = await api.post("/orders", {
+      const orderData = {
         items: items.map((item) => ({
           product: item._id,
           quantity: item.quantity
         })),
-        deliveryAddress: `${address.trim()} | Phone: ${phone.trim()}`,
+        deliveryAddress: `${address.trim()} | Phone: ${phone.trim()}`
+      };
+
+      if (paymentMethod === "sslcommerz") {
+        const response = await api.post(
+          "/payments/sslcommerz/initiate",
+          orderData
+        );
+
+        if (!response.data?.success || !response.data?.gatewayUrl) {
+          throw new Error(
+            response.data?.message || "Could not initialize online payment."
+          );
+        }
+
+        toast.success("Redirecting to secure payment gateway...");
+        window.location.href = response.data.gatewayUrl;
+        return;
+      }
+
+      const response = await api.post("/orders", {
+        ...orderData,
         paymentMethod: "cod"
       });
 
       if (!response.data?.success || !response.data?.order?._id) {
-        throw new Error(response.data?.message || "Order could not be placed.");
+        throw new Error(
+          response.data?.message || "Order could not be placed."
+        );
       }
 
       setOrderId(response.data.order._id);
       clearCart();
       setOrderPlaced(true);
       toast.success("Your order has been placed successfully!");
+
     } catch (error: unknown) {
       const message =
         error &&
         typeof error === "object" &&
         "response" in error
-          ? (error as { response?: { data?: { message?: string } } }).response?.data?.message
+          ? (error as {
+              response?: { data?: { message?: string } };
+            }).response?.data?.message
           : error instanceof Error
             ? error.message
             : "Something went wrong. Please try again.";
@@ -104,7 +131,6 @@ export default function CheckoutPage() {
       setPlacingOrder(false);
     }
   };
-
   if (authLoading || (!user && !orderPlaced)) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
@@ -266,34 +292,54 @@ export default function CheckoutPage() {
               </section>
 
               <section className="rounded-2xl bg-white p-6 shadow-sm sm:p-8">
-                <h2 className="text-xl font-extrabold text-gray-900">
-                  Payment Method
-                </h2>
+  <h2 className="text-xl font-extrabold text-gray-900">
+    Payment Method
+  </h2>
 
-                <div className="mt-5 rounded-xl border-2 border-green-600 bg-green-50 p-5">
-                  <div className="flex items-center gap-3">
-                    <input
-                      type="radio"
-                      checked
-                      readOnly
-                      aria-label="Cash on Delivery"
-                      className="h-4 w-4 accent-green-700"
-                    />
-                    <div>
-                      <p className="font-bold text-gray-900">
-                        Cash on Delivery
-                      </p>
-                      <p className="mt-1 text-sm text-gray-600">
-                        Pay when your groceries arrive.
-                      </p>
-                    </div>
-                  </div>
-                </div>
+  <div className="mt-5 space-y-4">
+    <label className={`flex cursor-pointer items-start gap-3 rounded-xl border-2 p-5 transition ${
+      paymentMethod === "sslcommerz"
+        ? "border-green-600 bg-green-50"
+        : "border-gray-200 hover:border-green-300"
+    }`}>
+      <input
+        type="radio"
+        name="paymentMethod"
+        value="sslcommerz"
+        checked={paymentMethod === "sslcommerz"}
+        onChange={() => setPaymentMethod("sslcommerz")}
+        className="mt-1 h-4 w-4 accent-green-700"
+      />
+      <div>
+        <p className="font-bold text-gray-900">Online Payment — SSLCommerz</p>
+        <p className="mt-1 text-sm text-gray-600">
+          Pay securely using supported online payment methods.
+        </p>
+      </div>
+    </label>
 
-                <p className="mt-4 text-xs text-gray-500">
-                  Online payment options will be available after payment gateway integration.
-                </p>
-              </section>
+    <label className={`flex cursor-pointer items-start gap-3 rounded-xl border-2 p-5 transition ${
+      paymentMethod === "cod"
+        ? "border-green-600 bg-green-50"
+        : "border-gray-200 hover:border-green-300"
+    }`}>
+      <input
+        type="radio"
+        name="paymentMethod"
+        value="cod"
+        checked={paymentMethod === "cod"}
+        onChange={() => setPaymentMethod("cod")}
+        className="mt-1 h-4 w-4 accent-green-700"
+      />
+      <div>
+        <p className="font-bold text-gray-900">Cash on Delivery</p>
+        <p className="mt-1 text-sm text-gray-600">
+          Pay when your groceries arrive.
+        </p>
+      </div>
+    </label>
+  </div>
+</section>
             </div>
 
             <aside className="rounded-2xl bg-white p-6 shadow-sm">
