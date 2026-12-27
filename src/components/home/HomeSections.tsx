@@ -17,6 +17,7 @@ import {
     Coffee,
 } from "lucide-react";
 import api from "@/lib/api";
+import { getImageUrl } from "@/lib/imageUrl";
 
 interface Category {
     _id: string;
@@ -195,7 +196,7 @@ export default function HomeSections() {
                                         <Link href={`/shop/${product._id}`} className="block">
                                             <div
                                                 className="relative flex h-52 items-center justify-center bg-green-50 bg-cover bg-center text-8xl transition group-hover:bg-green-100"
-                                                style={product.images?.[0] ? { backgroundImage: `url("${product.images[0]}")` } : undefined}
+                                                style={product.images?.[0] ? { backgroundImage: `url("${getImageUrl(product.images[0])}")` } : undefined}
                                             >
                                                 {!product.images?.[0] && getProductEmoji(categoryName)}
                                                 {product.discount > 0 && (
@@ -296,3 +297,4 @@ export default function HomeSections() {
         </>
     );
 }
+

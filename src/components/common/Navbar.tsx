@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { useCart } from "@/context/CartContext";
+import { getImageUrl } from "@/lib/imageUrl";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -164,3 +165,4 @@ export default function Navbar() {
     </header>
   );
 }
+

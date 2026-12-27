@@ -8,6 +8,7 @@ import { motion } from "framer-motion";
 import toast from "react-hot-toast";
 import api from "@/lib/api";
 import { useCart } from "@/context/CartContext";
+import { getImageUrl } from "@/lib/imageUrl";
 
 interface Product {
   _id: string;
@@ -118,7 +119,7 @@ function ProductDetailsContent() {
             {product.images?.[0] ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
-                src={imageUrl(product.images[0])}
+                src={getImageUrl(product.images[0])}
                 alt={product.name}
                 className="max-h-96 w-full object-contain"
               />
@@ -235,3 +236,4 @@ export default function ProductDetailsPage() {
     </Suspense>
   );
 }
+

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ShoppingBasket, Trash2, Plus, Minus, ArrowRight, ShoppingCart } from "lucide-react";
 import { useCart } from "@/context/CartContext";
+import { getImageUrl } from "@/lib/imageUrl";
 
 export default function CartPage() {
   const {
@@ -49,7 +50,7 @@ export default function CartPage() {
                     <div className="flex h-28 w-full shrink-0 items-center justify-center rounded-xl bg-green-50 p-3 sm:w-28">
                       {item.images?.[0] ? (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img src={item.images[0]} alt={item.name} className="h-full w-full object-contain" />
+                        <img src={getImageUrl(item.images[0])} alt={item.name} className="h-full w-full object-contain" />
                       ) : <ShoppingBasket size={42} className="text-green-300" />}
                     </div>
 
@@ -106,3 +107,4 @@ export default function CartPage() {
     </main>
   );
 }
+
