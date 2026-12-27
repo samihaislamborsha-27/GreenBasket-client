@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -35,7 +35,8 @@ interface Product {
   store?: { name: string } | string;
 }
 
-const SERVER_URL = "http://localhost:5000";
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
+const SERVER_URL = API_BASE_URL.replace(/\/api\/?$/, "");
 
 export default function ShopPage() {
   const { addToCart } = useCart();
@@ -45,6 +46,8 @@ export default function ShopPage() {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("");
   const [sort, setSort] = useState("newest");
+  const [minPrice, setMinPrice] = useState("");
+  const [maxPrice, setMaxPrice] = useState("");
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
@@ -102,7 +105,7 @@ export default function ShopPage() {
     }, 300);
 
     return () => clearTimeout(timer);
-  }, [search, category, sort, page, retry]);
+  }, [search, category, sort, minPrice, maxPrice, page, retry]);
 
   const getCategoryName = (item: Product) => {
     if (typeof item.category === "object" && item.category) {
@@ -225,6 +228,57 @@ export default function ShopPage() {
           </div>
         </div>
 
+        <div className="mb-8 grid grid-cols-1 gap-4 rounded-xl border border-gray-200 bg-white p-5 sm:grid-cols-3">
+          <div>
+            <label htmlFor="minPrice" className="mb-2 block text-sm font-semibold text-gray-700">
+              Minimum Price (৳)
+            </label>
+            <input
+              id="minPrice"
+              type="number"
+              min="0"
+              placeholder="Minimum price"
+              value={minPrice}
+              onChange={(e) => {
+                setMinPrice(e.target.value);
+                setPage(1);
+              }}
+              className="w-full rounded-lg border border-gray-200 px-4 py-3 outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="maxPrice" className="mb-2 block text-sm font-semibold text-gray-700">
+              Maximum Price (৳)
+            </label>
+            <input
+              id="maxPrice"
+              type="number"
+              min="0"
+              placeholder="Maximum price"
+              value={maxPrice}
+              onChange={(e) => {
+                setMaxPrice(e.target.value);
+                setPage(1);
+              }}
+              className="w-full rounded-lg border border-gray-200 px-4 py-3 outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100"
+            />
+          </div>
+
+          <div className="flex items-end">
+            <button
+              type="button"
+              onClick={() => {
+                setMinPrice("");
+                setMaxPrice("");
+                setPage(1);
+              }}
+              className="w-full rounded-lg bg-green-700 px-4 py-3 font-semibold text-white transition hover:bg-green-800"
+            >
+              Clear Price Filters
+            </button>
+          </div>
+        </div>
         <div className="mb-9">
           <h2 className="mb-4 text-lg font-bold text-gray-800">
             Shop by Category
